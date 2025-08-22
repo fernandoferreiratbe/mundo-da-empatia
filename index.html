@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mundo da Empatia - Proposta Interativa</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Chosen Palette: Jardim Acolhedor (Warm neutrals like amber-50, with gentle green, blue, and orange accents) -->
+    <!-- Application Structure Plan: A single-page application with thematic sections: Hero, Concept, an interactive 'Meet the Characters' section using JS-powered card reveals, a visual 'How it Works' diagram using HTML/CSS, a 'Rewards' section with a simple interactive demo, and a concluding Impact statement. This structure turns a static proposal into an engaging exploration, allowing the user to actively discover the game's components, which is more effective for conveying a creative concept than a linear document. -->
+    <!-- Visualization & Content Choices: 1. Core Concept -> Inform -> Text Block -> Static -> Clear introduction. 2. Characters -> Organize/Inform -> Interactive Cards (HTML/Tailwind/JS) -> On-click reveal -> Focuses attention on one character at a time, making them more memorable. 3. Game Mechanics -> Organize -> Visual Flow Diagram (HTML/Tailwind with Unicode arrows) -> Static -> Clarifies the gameplay loop visually. 4. Rewards System -> Inform/Engage -> Simple Interactive Demo (JS class manipulation) -> On-click interaction -> Tangibly demonstrates the game's progression. No quantitative data is present in the source report, so Chart.js/Plotly are not applicable or necessary. -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .character-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .character-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+        .active-character {
+            border-color: #f59e0b; /* amber-500 */
+            transform: scale(1.05);
+        }
+        .details-content {
+            transition: max-height 0.7s ease-in-out, opacity 0.5s ease-in-out;
+            overflow: hidden;
+        }
+        .hidden-details {
+            max-height: 0;
+            opacity: 0;
+        }
+        .visible-details {
+            max-height: 500px;
+            opacity: 1;
+        }
+        .garden-plot {
+            transition: all 0.5s ease-in-out;
+        }
+        .jiggle {
+            animation: jiggle 0.5s;
+        }
+        @keyframes jiggle {
+            0%, 100% { transform: rotate(-1deg); }
+            50% { transform: rotate(1deg); }
+        }
+    </style>
+</head>
+<body class="bg-amber-50 text-stone-800">
+
+    <div class="container mx-auto p-4 md:p-8">
+
+        <header class="text-center py-12">
+            <h1 class="text-4xl md:text-6xl font-bold text-emerald-800">Mundo da Empatia</h1>
+            <p class="mt-4 text-lg md:text-xl text-stone-600">Uma aventura interativa para aprender a ler, escrever e conviver.</p>
+        </header>
+
+        <main>
+            <section id="concept" class="my-16 scroll-mt-20">
+                <div class="max-w-3xl mx-auto bg-white/70 p-8 rounded-2xl shadow-lg border border-stone-200">
+                    <h2 class="text-3xl font-bold text-emerald-700 mb-4 text-center">O Conceito Central</h2>
+                    <p class="text-stone-700 leading-relaxed">
+                        Bem-vindo ao "Mundo da Empatia", uma proposta de jogo onde a criança se torna a cuidadora de um jardim mágico. O objetivo é transformar um espaço vazio em um lugar vibrante e acolhedor, ajudando adoráveis criaturas da floresta. Cada personagem traz um desafio único que combina uma atividade de alfabetização com uma importante lição sobre empatia, respeito e cooperação, ajudando a formar não apenas bons leitores, mas também bons amigos.
+                    </p>
+                </div>
+            </section>
+
+            <section id="characters" class="my-16 scroll-mt-20">
+                <h2 class="text-3xl font-bold text-emerald-700 mb-2 text-center">Conheça os Personagens</h2>
+                <p class="text-center text-stone-600 mb-8 max-w-2xl mx-auto">Cada personagem foi criado para quebrar estereótipos e ensinar valores de forma divertida. Clique em um personagem para descobrir sua história e a lição que ele ensina.</p>
+                
+                <div id="character-selector" class="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6 max-w-4xl mx-auto mb-8">
+                    <div class="character-card cursor-pointer bg-white p-4 rounded-xl shadow border-2 border-transparent flex flex-col items-center gap-2" data-character="leo">
+                        <span class="text-6xl">🦁</span>
+                        <h3 class="font-bold text-lg text-stone-800">Leo</h3>
+                    </div>
+                    <div class="character-card cursor-pointer bg-white p-4 rounded-xl shadow border-2 border-transparent flex flex-col items-center gap-2" data-character="bia">
+                        <span class="text-6xl">🦦</span>
+                        <h3 class="font-bold text-lg text-stone-800">Bia</h3>
+                    </div>
+                    <div class="character-card cursor-pointer bg-white p-4 rounded-xl shadow border-2 border-transparent flex flex-col items-center gap-2" data-character="nina">
+                        <span class="text-6xl">🦜</span>
+                        <h3 class="font-bold text-lg text-stone-800">Nina</h3>
+                    </div>
+                    <div class="character-card cursor-pointer bg-white p-4 rounded-xl shadow border-2 border-transparent flex flex-col items-center gap-2" data-character="rafa">
+                        <span class="text-6xl">🐸</span>
+                        <h3 class="font-bold text-lg text-stone-800">Rafa</h3>
+                    </div>
+                </div>
+
+                <div id="character-details-container" class="max-w-4xl mx-auto">
+                    <div id="leo-details" class="details-content hidden-details">
+                        <div class="bg-white p-8 rounded-2xl shadow-lg border border-stone-200">
+                             <h3 class="text-2xl font-bold text-orange-600 mb-3">Leo, o Leão Leitor</h3>
+                             <p class="mb-4">Leo é um leão tímido que adora ler. Ele precisa de ajuda para construir um "CANTO DA CALMA" no jardim. A criança o ajuda montando palavras com blocos de letras.</p>
+                             <p class="font-semibold text-emerald-700">Valor ensinado: <span class="font-normal text-stone-700">Respeito por personalidades introvertidas e a importância do espaço pessoal.</span></p>
+                        </div>
+                    </div>
+                    <div id="bia-details" class="details-content hidden-details">
+                        <div class="bg-white p-8 rounded-2xl shadow-lg border border-stone-200">
+                             <h3 class="text-2xl font-bold text-blue-600 mb-3">Bia, a Capivara Construtora</h3>
+                             <p class="mb-4">Bia é muito sociável e usa uma cadeira de rodas feita de troncos. Para construir uma ponte, ela precisa de uma **RAMPA**. A criança a ajuda a soletrar as palavras para encontrar os materiais certos.</p>
+                             <p class="font-semibold text-emerald-700">Valor ensinado: <span class="font-normal text-stone-700">Acessibilidade, inclusão e como adaptações podem fazer todos participarem.</span></p>
+                        </div>
+                    </div>
+                    <div id="nina-details" class="details-content hidden-details">
+                        <div class="bg-white p-8 rounded-2xl shadow-lg border border-stone-200">
+                             <h3 class="text-2xl font-bold text-pink-600 mb-3">Nina, a Arara Cantora</h3>
+                             <p class="mb-4">Nina se mudou de uma floresta distante e fala um "dialeto" diferente. Ela se sente sozinha. A missão é criar placas de **BOAS-VINDAS** para que ela se sinta acolhida.</p>
+                             <p class="font-semibold text-emerald-700">Valor ensinado: <span class="font-normal text-stone-700">Empatia com recém-chegados e valorização da diversidade cultural e linguística.</span></p>
+                        </div>
+                    </div>
+                     <div id="rafa-details" class="details-content hidden-details">
+                        <div class="bg-white p-8 rounded-2xl shadow-lg border border-stone-200">
+                             <h3 class="text-2xl font-bold text-green-600 mb-3">Rafa, o Sapo Chef</h3>
+                             <p class="mb-4">Rafa adora cozinhar receitas com ingredientes "estranhos". Ele tem medo que ninguém goste de sua comida e quer ajuda para escrever um **CONVITE** para um piquenique.</p>
+                             <p class="font-semibold text-emerald-700">Valor ensinado: <span class="font-normal text-stone-700">Respeito a diferentes culturas e a importância de experimentar antes de julgar.</span></p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <section id="mechanics" class="my-16 scroll-mt-20">
+                <h2 class="text-3xl font-bold text-emerald-700 mb-2 text-center">Como Funciona?</h2>
+                <p class="text-center text-stone-600 mb-8 max-w-2xl mx-auto">O jogo se baseia em um ciclo de empatia simples e poderoso. Cada missão de ajuda fortalece a amizade e melhora o jardim.</p>
+                <div class="flex flex-col md:flex-row justify-center items-center gap-4 md:gap-8 max-w-5xl mx-auto">
+                    <div class="text-center p-6 bg-white rounded-xl shadow-lg flex-1">
+                        <div class="text-4xl mb-3">👂</div>
+                        <h3 class="font-bold text-xl text-emerald-800">1. Ouvir</h3>
+                        <p class="text-stone-600 mt-2">O personagem expressa uma necessidade ou sentimento.</p>
+                    </div>
+                    <div class="text-5xl text-stone-400 hidden md:block">→</div>
+                    <div class="text-3xl text-stone-400 md:hidden">↓</div>
+                    <div class="text-center p-6 bg-white rounded-xl shadow-lg flex-1">
+                        <div class="text-4xl mb-3">✍️</div>
+                        <h3 class="font-bold text-xl text-emerald-800">2. Ajudar</h3>
+                        <p class="text-stone-600 mt-2">A criança resolve um minijogo de alfabetização para criar a solução.</p>
+                    </div>
+                     <div class="text-5xl text-stone-400 hidden md:block">→</div>
+                     <div class="text-3xl text-stone-400 md:hidden">↓</div>
+                    <div class="text-center p-6 bg-white rounded-xl shadow-lg flex-1">
+                        <div class="text-4xl mb-3">💖</div>
+                        <h3 class="font-bold text-xl text-emerald-800">3. Ver o Resultado</h3>
+                        <p class="text-stone-600 mt-2">O personagem fica feliz e o jardim se torna um lugar mais bonito.</p>
+                    </div>
+                </div>
+            </section>
+            
+            <section id="rewards" class="my-16 scroll-mt-20">
+                <h2 class="text-3xl font-bold text-emerald-700 mb-2 text-center">A Recompensa da Empatia</h2>
+                <p class="text-center text-stone-600 mb-8 max-w-2xl mx-auto">Ajudar os outros traz recompensas visuais e emocionais, incentivando a criança a continuar jogando e aprendendo.</p>
+                <div class="max-w-4xl mx-auto grid md:grid-cols-2 gap-8 items-center">
+                    <div class="bg-white p-8 rounded-2xl shadow-lg border border-stone-200 text-center">
+                        <h3 class="text-2xl font-bold text-emerald-700 mb-4">O Jardim Cresce!</h3>
+                        <p class="text-stone-600 mb-6">Veja como o jardim floresce a cada ato de gentileza. Clique no botão para simular a ajuda a um amigo!</p>
+                        <div id="garden" class="w-full h-48 bg-amber-100 rounded-lg flex items-center justify-center p-4 mb-6">
+                            <div id="garden-content" class="text-stone-500 text-center">
+                                <div class="garden-plot text-3xl opacity-20">🌳</div>
+                                <p>Um jardim esperando para florescer...</p>
+                            </div>
+                        </div>
+                        <button id="help-button" class="bg-emerald-600 text-white font-bold py-2 px-6 rounded-full hover:bg-emerald-700 transition-colors">Ajudar um Amigo!</button>
+                    </div>
+                    <div class="bg-white p-8 rounded-2xl shadow-lg border border-stone-200 text-center">
+                         <h3 class="text-2xl font-bold text-emerald-700 mb-4">Álbum de Figurinhas</h3>
+                         <p class="text-stone-600 mb-6">Cada amigo ajudado rende uma figurinha para o "Álbum da Amizade", um lugar para recordar as lições aprendidas.</p>
+                         <div class="p-4 bg-stone-100 rounded-lg">
+                             <div class="grid grid-cols-3 gap-3">
+                                 <div class="aspect-square bg-white rounded flex items-center justify-center text-5xl shadow-inner">🦁</div>
+                                 <div class="aspect-square bg-white rounded flex items-center justify-center text-5xl shadow-inner">🦦</div>
+                                 <div class="aspect-square bg-stone-200 rounded flex items-center justify-center text-4xl text-stone-400 shadow-inner">?</div>
+                                 <div class="aspect-square bg-stone-200 rounded flex items-center justify-center text-4xl text-stone-400 shadow-inner">?</div>
+                                 <div class="aspect-square bg-stone-200 rounded flex items-center justify-center text-4xl text-stone-400 shadow-inner">?</div>
+                                 <div class="aspect-square bg-stone-200 rounded flex items-center justify-center text-4xl text-stone-400 shadow-inner">?</div>
+                             </div>
+                         </div>
+                    </div>
+                </div>
+            </section>
+             <section id="conclusion" class="my-16">
+                <div class="max-w-3xl mx-auto bg-emerald-800 text-white p-8 rounded-2xl shadow-2xl">
+                    <h2 class="text-3xl font-bold mb-4 text-center text-amber-100">Impacto e Conclusão</h2>
+                    <p class="text-amber-50 leading-relaxed text-center">
+                       O "Mundo da Empatia" é mais que um jogo de alfabetização. É uma ferramenta para construir as bases de uma sociedade mais gentil e inclusiva. Ao usar as palavras para ajudar, e não apenas para ler, as crianças aprendem que a linguagem é uma ponte para a conexão, e que a empatia é a nossa ferramenta mais poderosa para construir um mundo melhor para todos.
+                    </p>
+                </div>
+            </section>
+        </main>
+        
+        <footer class="text-center py-8 mt-12 border-t border-stone-200">
+            <p class="text-stone-500">Proposta Interativa de Jogo. Criado com ❤️ para inspirar a próxima geração.</p>
+        </footer>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const characterCards = document.querySelectorAll('.character-card');
+            const detailsContainer = document.getElementById('character-details-container');
+            const allDetails = detailsContainer.querySelectorAll('.details-content');
+            let activeCharacter = null;
+
+            characterCards.forEach(card => {
+                card.addEventListener('click', () => {
+                    const character = card.dataset.character;
+                    const detailElement = document.getElementById(`${character}-details`);
+
+                    if (activeCharacter === card) {
+                        card.classList.remove('active-character');
+                        detailElement.classList.add('hidden-details');
+                        detailElement.classList.remove('visible-details');
+                        activeCharacter = null;
+                        return;
+                    }
+
+                    characterCards.forEach(c => c.classList.remove('active-character'));
+                    card.classList.add('active-character');
+                    
+                    allDetails.forEach(detail => {
+                        detail.classList.add('hidden-details');
+                        detail.classList.remove('visible-details');
+                    });
+                    
+                    detailElement.classList.remove('hidden-details');
+                    detailElement.classList.add('visible-details');
+
+                    activeCharacter = card;
+                });
+            });
+
+            const helpButton = document.getElementById('help-button');
+            const gardenContent = document.getElementById('garden-content');
+            const gardenStates = [
+                { html: '<div class="garden-plot text-3xl opacity-50">🌳</div><div class="garden-plot text-2xl opacity-30">🌱</div><p>Uma semente de amizade foi plantada...</p>', bg: 'bg-green-100' },
+                { html: '<div class="garden-plot text-4xl">🌳</div><div class="garden-plot text-3xl">🌸</div><p>Flores de gratidão estão crescendo!</p>', bg: 'bg-pink-100' },
+                { html: '<div class="garden-plot text-5xl">🌳</div><div class="garden-plot text-4xl">🦋</div><div class="garden-plot text-4xl">🌷</div><p>O jardim está cheio de vida e alegria!</p>', bg: 'bg-sky-100' },
+                { html: '<div class="garden-plot text-3xl opacity-20">🌳</div><p>O jardim descansa, pronto para mais amizades.</p>', bg: 'bg-amber-100' }
+            ];
+            let currentState = 0;
+
+            helpButton.addEventListener('click', () => {
+                const garden = document.getElementById('garden');
+                garden.classList.add('jiggle');
+                
+                garden.className = `w-full h-48 rounded-lg flex items-center justify-center p-4 mb-6 transition-colors duration-500 ${gardenStates[currentState].bg}`;
+                gardenContent.innerHTML = gardenStates[currentState].html;
+                
+                currentState = (currentState + 1) % gardenStates.length;
+
+                setTimeout(() => {
+                    garden.classList.remove('jiggle');
+                }, 500);
+            });
+        });
+    </script>
+
+</body>
+</html>
+

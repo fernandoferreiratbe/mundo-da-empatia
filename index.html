@@ -33,7 +33,7 @@
             opacity: 0;
         }
         .visible-details {
-            max-height: 500px;
+            max-height: 2400px;
             opacity: 1;
         }
         .garden-plot {
@@ -157,81 +157,168 @@
 
                 <div id="character-details-container" class="max-w-4xl mx-auto">
                     <div id="leo-details" class="details-content hidden-details">
-                        <div class="bg-white p-8 rounded-2xl shadow-lg border border-stone-200">
-                             <h3 class="text-2xl font-bold text-orange-600 mb-3">Leo, o Leão Leitor</h3>
-                             <p class="mb-4">Leo é um leão tímido que adora ler. Ele precisa de ajuda para construir um "CANTO DA CALMA" no jardim. A criança o ajuda montando palavras com blocos de letras.</p>
-                             <p class="font-semibold text-emerald-700">Valor ensinado: <span class="font-normal text-stone-700">Respeito por personalidades introvertidas e a importância do espaço pessoal.</span></p>
+                        <div class="bg-white rounded-2xl shadow-lg border border-stone-200 overflow-hidden">
+                            <div class="p-8">
+                                <h3 class="text-2xl font-bold text-orange-600 mb-3">Leo, o Leão Leitor</h3>
+                                <p class="mb-4">Leo é um leão tímido que adora ler. Ele precisa de ajuda para construir um "CANTO DA CALMA" no jardim. A criança o ajuda montando palavras com blocos de letras.</p>
+                                <p class="font-semibold text-emerald-700">Valor ensinado: <span class="font-normal text-stone-700">Respeito por personalidades introvertidas e a importância do espaço pessoal.</span></p>
+                            </div>
+                            <div class="game-root border-t border-stone-200" data-character="leo">
+                                <div class="px-6 pt-5 pb-2 bg-amber-50/50">
+                                    <h4 class="text-lg font-bold text-orange-600 text-center">🎮 Jogue a missão do Leo</h4>
+                                    <p class="text-center text-stone-600 text-sm">Ajude a montar o <strong>Canto da Calma</strong> formando as palavras certas.</p>
+                                </div>
+                                <div class="game-scene relative bg-gradient-to-b from-sky-100 via-emerald-50 to-amber-50 p-5">
+                                    <div class="flex items-start gap-3">
+                                        <div class="game-character text-6xl float">🦁</div>
+                                        <div class="flex-1 bg-white rounded-2xl rounded-tl-none p-3 shadow-sm border border-stone-100">
+                                            <p class="game-speech text-stone-700 text-sm leading-relaxed"></p>
+                                        </div>
+                                    </div>
+                                    <div class="mt-4">
+                                        <p class="game-corner-title text-xs uppercase tracking-wider text-stone-500 text-center mb-2"></p>
+                                        <div class="game-corner flex justify-center items-end gap-3 text-4xl min-h-[3.5rem] bg-white/60 rounded-xl py-2 border-2 border-dashed border-stone-300"></div>
+                                    </div>
+                                    <div class="game-complete hidden absolute inset-0 bg-emerald-600/95 text-white flex flex-col items-center justify-center p-6 text-center">
+                                        <div class="text-6xl mb-2">🎉</div>
+                                        <h3 class="text-2xl font-bold mb-2">Você conseguiu!</h3>
+                                        <p class="game-complete-message text-amber-100 mb-4 max-w-md text-sm"></p>
+                                        <div class="game-complete-emoji text-5xl mb-4"></div>
+                                        <button class="game-play-again bg-amber-300 text-emerald-900 font-bold py-2 px-6 rounded-full hover:bg-amber-200">Jogar de novo</button>
+                                    </div>
+                                </div>
+                                <div class="p-5 bg-amber-50">
+                                    <div class="text-center mb-4">
+                                        <p class="text-stone-500 text-xs uppercase tracking-widest font-semibold">Missão <span class="game-mission-number">1</span> de <span class="game-mission-total">4</span></p>
+                                        <div class="mt-1 flex items-center justify-center gap-3">
+                                            <p class="text-stone-700">Forme a palavra:</p>
+                                            <span class="game-mission-hint text-3xl"></span>
+                                        </div>
+                                    </div>
+                                    <div class="game-word-slots flex justify-center gap-2 mb-5"></div>
+                                    <div class="game-letter-tiles flex flex-wrap justify-center gap-2 mb-4"></div>
+                                    <div class="flex justify-center gap-3">
+                                        <button class="game-reset bg-stone-200 text-stone-700 font-bold py-2 px-4 rounded-full hover:bg-stone-300 text-sm">↺ Limpar</button>
+                                        <button class="game-hint bg-sky-200 text-sky-800 font-bold py-2 px-4 rounded-full hover:bg-sky-300 text-sm">💡 Dica</button>
+                                    </div>
+                                    <div class="game-feedback text-center mt-3 min-h-[1.5rem] font-semibold"></div>
+                                </div>
+                            </div>
                         </div>
                     </div>
                     <div id="bia-details" class="details-content hidden-details">
-                        <div class="bg-white p-8 rounded-2xl shadow-lg border border-stone-200">
-                             <h3 class="text-2xl font-bold text-blue-600 mb-3">Bia, a Capivara Construtora</h3>
-                             <p class="mb-4">Bia é muito sociável e usa uma cadeira de rodas feita de troncos. Para construir uma ponte, ela precisa de uma **RAMPA**. A criança a ajuda a soletrar as palavras para encontrar os materiais certos.</p>
-                             <p class="font-semibold text-emerald-700">Valor ensinado: <span class="font-normal text-stone-700">Acessibilidade, inclusão e como adaptações podem fazer todos participarem.</span></p>
+                        <div class="bg-white rounded-2xl shadow-lg border border-stone-200 overflow-hidden">
+                            <div class="p-8">
+                                <h3 class="text-2xl font-bold text-blue-600 mb-3">Bia, a Capivara Construtora</h3>
+                                <p class="mb-4">Bia é muito sociável e usa uma cadeira de rodas feita de troncos. Para construir uma ponte, ela precisa de uma <strong>RAMPA</strong>. A criança a ajuda a soletrar as palavras para encontrar os materiais certos.</p>
+                                <p class="font-semibold text-emerald-700">Valor ensinado: <span class="font-normal text-stone-700">Acessibilidade, inclusão e como adaptações podem fazer todos participarem.</span></p>
+                            </div>
+                            <div class="game-root border-t border-stone-200" data-character="bia">
+                                <div class="px-6 pt-5 pb-2 bg-sky-50/60">
+                                    <h4 class="text-lg font-bold text-blue-600 text-center">🎮 Jogue a missão da Bia</h4>
+                                    <p class="text-center text-stone-600 text-sm">Ajude a construir a <strong>Ponte da Amizade</strong> para todos atravessarem juntos.</p>
+                                </div>
+                                <div class="game-scene relative bg-gradient-to-b from-sky-200 via-sky-100 to-emerald-100 p-5">
+                                    <div class="flex items-start gap-3">
+                                        <div class="game-character text-6xl float">🦦</div>
+                                        <div class="flex-1 bg-white rounded-2xl rounded-tl-none p-3 shadow-sm border border-stone-100">
+                                            <p class="game-speech text-stone-700 text-sm leading-relaxed"></p>
+                                        </div>
+                                    </div>
+                                    <div class="mt-4">
+                                        <p class="game-corner-title text-xs uppercase tracking-wider text-stone-500 text-center mb-2"></p>
+                                        <div class="game-corner flex justify-center items-end gap-3 text-4xl min-h-[3.5rem] bg-white/60 rounded-xl py-2 border-2 border-dashed border-stone-300"></div>
+                                    </div>
+                                    <div class="game-complete hidden absolute inset-0 bg-blue-600/95 text-white flex flex-col items-center justify-center p-6 text-center">
+                                        <div class="text-6xl mb-2">🎉</div>
+                                        <h3 class="text-2xl font-bold mb-2">Você conseguiu!</h3>
+                                        <p class="game-complete-message text-sky-100 mb-4 max-w-md text-sm"></p>
+                                        <div class="game-complete-emoji text-5xl mb-4"></div>
+                                        <button class="game-play-again bg-amber-300 text-blue-900 font-bold py-2 px-6 rounded-full hover:bg-amber-200">Jogar de novo</button>
+                                    </div>
+                                </div>
+                                <div class="p-5 bg-sky-50">
+                                    <div class="text-center mb-4">
+                                        <p class="text-stone-500 text-xs uppercase tracking-widest font-semibold">Missão <span class="game-mission-number">1</span> de <span class="game-mission-total">4</span></p>
+                                        <div class="mt-1 flex items-center justify-center gap-3">
+                                            <p class="text-stone-700">Forme a palavra:</p>
+                                            <span class="game-mission-hint text-3xl"></span>
+                                        </div>
+                                    </div>
+                                    <div class="game-word-slots flex justify-center gap-2 mb-5"></div>
+                                    <div class="game-letter-tiles flex flex-wrap justify-center gap-2 mb-4"></div>
+                                    <div class="flex justify-center gap-3">
+                                        <button class="game-reset bg-stone-200 text-stone-700 font-bold py-2 px-4 rounded-full hover:bg-stone-300 text-sm">↺ Limpar</button>
+                                        <button class="game-hint bg-amber-200 text-amber-800 font-bold py-2 px-4 rounded-full hover:bg-amber-300 text-sm">💡 Dica</button>
+                                    </div>
+                                    <div class="game-feedback text-center mt-3 min-h-[1.5rem] font-semibold"></div>
+                                </div>
+                            </div>
                         </div>
                     </div>
                     <div id="nina-details" class="details-content hidden-details">
-                        <div class="bg-white p-8 rounded-2xl shadow-lg border border-stone-200">
-                             <h3 class="text-2xl font-bold text-pink-600 mb-3">Nina, a Arara Cantora</h3>
-                             <p class="mb-4">Nina se mudou de uma floresta distante e fala um "dialeto" diferente. Ela se sente sozinha. A missão é criar placas de **BOAS-VINDAS** para que ela se sinta acolhida.</p>
-                             <p class="font-semibold text-emerald-700">Valor ensinado: <span class="font-normal text-stone-700">Empatia com recém-chegados e valorização da diversidade cultural e linguística.</span></p>
-                        </div>
-                    </div>
-                     <div id="rafa-details" class="details-content hidden-details">
-                        <div class="bg-white p-8 rounded-2xl shadow-lg border border-stone-200">
-                             <h3 class="text-2xl font-bold text-green-600 mb-3">Rafa, o Sapo Chef</h3>
-                             <p class="mb-4">Rafa adora cozinhar receitas com ingredientes "estranhos". Ele tem medo que ninguém goste de sua comida e quer ajuda para escrever um **CONVITE** para um piquenique.</p>
-                             <p class="font-semibold text-emerald-700">Valor ensinado: <span class="font-normal text-stone-700">Respeito a diferentes culturas e a importância de experimentar antes de julgar.</span></p>
-                        </div>
-                    </div>
-                </div>
-            </section>
-            
-            <section id="leo-game" class="my-16 scroll-mt-20">
-                <h2 class="text-3xl font-bold text-emerald-700 mb-2 text-center">🎮 Minijogo: Ajude o Leo!</h2>
-                <p class="text-center text-stone-600 mb-8 max-w-2xl mx-auto">Experimente uma missão de verdade! Ajude o Leo a montar o <strong>Canto da Calma</strong> formando as palavras corretas com as letrinhas.</p>
-
-                <div class="max-w-3xl mx-auto bg-white rounded-2xl shadow-xl border border-stone-200 overflow-hidden relative">
-                    <div id="leo-scene" class="bg-gradient-to-b from-sky-100 via-emerald-50 to-amber-50 p-6 relative">
-                        <div class="flex items-start gap-4">
-                            <div id="leo-character" class="text-7xl float">🦁</div>
-                            <div class="flex-1 bg-white rounded-2xl rounded-tl-none p-4 shadow-md border border-stone-100">
-                                <p id="leo-speech" class="text-stone-700 leading-relaxed">Oi! Que bom te ver! Quero criar um cantinho calmo pra ler meus livros. Você me ajuda a juntar as letras?</p>
+                        <div class="bg-white rounded-2xl shadow-lg border border-stone-200 overflow-hidden">
+                            <div class="p-8">
+                                <h3 class="text-2xl font-bold text-pink-600 mb-3">Nina, a Arara Cantora</h3>
+                                <p class="mb-4">Nina se mudou de uma floresta distante e fala um "dialeto" diferente. Ela se sente sozinha. A missão é criar placas de <strong>BOAS-VINDAS</strong> para que ela se sinta acolhida.</p>
+                                <p class="font-semibold text-emerald-700">Valor ensinado: <span class="font-normal text-stone-700">Empatia com recém-chegados e valorização da diversidade cultural e linguística.</span></p>
+                            </div>
+                            <div class="game-root border-t border-stone-200" data-character="nina">
+                                <div class="px-6 pt-5 pb-2 bg-pink-50/60">
+                                    <h4 class="text-lg font-bold text-pink-600 text-center">🎮 Jogue a missão da Nina</h4>
+                                    <p class="text-center text-stone-600 text-sm">Ajude a montar as <strong>Placas de Boas-Vindas</strong> para acolher a Nina no novo lar.</p>
+                                </div>
+                                <div class="game-scene relative bg-gradient-to-b from-pink-100 via-amber-50 to-emerald-100 p-5">
+                                    <div class="flex items-start gap-3">
+                                        <div class="game-character text-6xl float">🦜</div>
+                                        <div class="flex-1 bg-white rounded-2xl rounded-tl-none p-3 shadow-sm border border-stone-100">
+                                            <p class="game-speech text-stone-700 text-sm leading-relaxed"></p>
+                                        </div>
+                                    </div>
+                                    <div class="mt-4">
+                                        <p class="game-corner-title text-xs uppercase tracking-wider text-stone-500 text-center mb-2"></p>
+                                        <div class="game-corner flex justify-center items-end gap-3 text-4xl min-h-[3.5rem] bg-white/60 rounded-xl py-2 border-2 border-dashed border-stone-300"></div>
+                                    </div>
+                                    <div class="game-complete hidden absolute inset-0 bg-pink-600/95 text-white flex flex-col items-center justify-center p-6 text-center">
+                                        <div class="text-6xl mb-2">🎉</div>
+                                        <h3 class="text-2xl font-bold mb-2">Você conseguiu!</h3>
+                                        <p class="game-complete-message text-pink-100 mb-4 max-w-md text-sm"></p>
+                                        <div class="game-complete-emoji text-5xl mb-4"></div>
+                                        <button class="game-play-again bg-amber-300 text-pink-900 font-bold py-2 px-6 rounded-full hover:bg-amber-200">Jogar de novo</button>
+                                    </div>
+                                </div>
+                                <div class="p-5 bg-pink-50">
+                                    <div class="text-center mb-4">
+                                        <p class="text-stone-500 text-xs uppercase tracking-widest font-semibold">Missão <span class="game-mission-number">1</span> de <span class="game-mission-total">4</span></p>
+                                        <div class="mt-1 flex items-center justify-center gap-3">
+                                            <p class="text-stone-700">Forme a palavra:</p>
+                                            <span class="game-mission-hint text-3xl"></span>
+                                        </div>
+                                    </div>
+                                    <div class="game-word-slots flex justify-center gap-2 mb-5"></div>
+                                    <div class="game-letter-tiles flex flex-wrap justify-center gap-2 mb-4"></div>
+                                    <div class="flex justify-center gap-3">
+                                        <button class="game-reset bg-stone-200 text-stone-700 font-bold py-2 px-4 rounded-full hover:bg-stone-300 text-sm">↺ Limpar</button>
+                                        <button class="game-hint bg-emerald-200 text-emerald-800 font-bold py-2 px-4 rounded-full hover:bg-emerald-300 text-sm">💡 Dica</button>
+                                    </div>
+                                    <div class="game-feedback text-center mt-3 min-h-[1.5rem] font-semibold"></div>
+                                </div>
                             </div>
                         </div>
-                        <div class="mt-5">
-                            <p class="text-xs uppercase tracking-wider text-stone-500 text-center mb-2">Canto da Calma do Leo</p>
-                            <div id="calm-corner" class="flex justify-center items-end gap-3 text-5xl min-h-[4rem] bg-white/60 rounded-xl py-3 border-2 border-dashed border-stone-300"></div>
-                        </div>
                     </div>
-
-                    <div class="p-6 bg-amber-50 border-t border-amber-100">
-                        <div id="mission-display" class="text-center mb-5">
-                            <p class="text-stone-500 text-xs uppercase tracking-widest font-semibold">Missão <span id="mission-number">1</span> de <span id="mission-total">4</span></p>
-                            <div class="mt-2 flex items-center justify-center gap-3">
-                                <p class="text-stone-700 text-lg">Forme a palavra:</p>
-                                <span id="mission-hint" class="text-4xl">📖</span>
+                    <div id="rafa-details" class="details-content hidden-details">
+                        <div class="bg-white rounded-2xl shadow-lg border border-stone-200 overflow-hidden">
+                            <div class="p-8">
+                                <h3 class="text-2xl font-bold text-green-600 mb-3">Rafa, o Sapo Chef</h3>
+                                <p class="mb-4">Rafa adora cozinhar receitas com ingredientes "estranhos". Ele tem medo que ninguém goste de sua comida e quer ajuda para escrever um <strong>CONVITE</strong> para um piquenique.</p>
+                                <p class="font-semibold text-emerald-700">Valor ensinado: <span class="font-normal text-stone-700">Respeito a diferentes culturas e a importância de experimentar antes de julgar.</span></p>
+                            </div>
+                            <div class="border-t border-stone-200 bg-emerald-50/60 p-8 text-center">
+                                <div class="text-5xl mb-2">🚧🐸</div>
+                                <p class="font-bold text-green-700 text-lg">Minijogo em breve!</p>
+                                <p class="text-stone-600 text-sm mt-1 max-w-md mx-auto">Estamos cozinhando uma missão especial com o Rafa, com receitas e convites para fazer todo mundo querer sentar à mesa.</p>
                             </div>
                         </div>
-
-                        <div id="word-slots" class="flex justify-center gap-2 mb-6"></div>
-
-                        <div id="letter-tiles" class="flex flex-wrap justify-center gap-2 mb-5"></div>
-
-                        <div class="flex justify-center gap-3">
-                            <button id="reset-word" class="bg-stone-200 text-stone-700 font-bold py-2 px-5 rounded-full hover:bg-stone-300 transition-colors">↺ Limpar</button>
-                            <button id="hint-button" class="bg-sky-200 text-sky-800 font-bold py-2 px-5 rounded-full hover:bg-sky-300 transition-colors">💡 Dica</button>
-                        </div>
-
-                        <div id="feedback" class="text-center mt-4 min-h-[1.75rem] font-semibold text-lg"></div>
-                    </div>
-
-                    <div id="game-complete" class="hidden absolute inset-0 bg-emerald-600/95 text-white flex flex-col items-center justify-center p-8 text-center">
-                        <div class="text-7xl mb-3">🎉</div>
-                        <h3 class="text-3xl font-bold mb-2">Você conseguiu!</h3>
-                        <p class="text-amber-100 mb-6 max-w-md">Graças à sua ajuda, o Leo agora tem um lugar lindo para descansar e ler. Você ganhou uma figurinha do Leo no Álbum da Amizade!</p>
-                        <div class="text-6xl mb-6">🦁💖</div>
-                        <button id="play-again" class="bg-amber-300 text-emerald-900 font-bold py-3 px-8 rounded-full hover:bg-amber-200 transition-colors text-lg">Jogar de novo</button>
                     </div>
                 </div>
             </section>
@@ -368,53 +455,61 @@
             });
 
             // ============================
-            // Minijogo do Leo, o Leão
+            // Minijogos dos personagens
             // ============================
-            const missions = [
-                {
-                    word: 'LIVRO',
-                    hint: '📖',
-                    reward: '📚',
-                    intro: 'Pra começar, eu adoraria um bom... o que se lê todo dia?',
-                    success: 'Que delícia! Adoro a magia dos livros. Obrigado!'
+            const gameConfigs = {
+                leo: {
+                    character: '🦁',
+                    cornerTitle: 'Canto da Calma do Leo',
+                    slotAccent: { border: 'border-orange-400', bg: 'bg-orange-50' },
+                    feedbackOk: 'text-emerald-600',
+                    feedbackError: 'text-rose-600',
+                    feedbackHint: 'text-sky-700',
+                    completionEmoji: '🦁💖',
+                    completionMessage: 'Graças à sua ajuda, o Leo agora tem um lugar lindo para descansar e ler. Você ganhou uma figurinha do Leo no Álbum da Amizade!',
+                    introSpeech: 'Oi! Que bom te ver! Quero criar um cantinho calmo pra ler meus livros. Você me ajuda a juntar as letras?',
+                    missions: [
+                        { word: 'LIVRO', hint: '📖', reward: '📚', intro: 'Pra começar, eu adoraria um bom... o que se lê todo dia?', success: 'Que delícia! Adoro a magia dos livros. Obrigado!' },
+                        { word: 'FLOR',  hint: '🌸', reward: '🌷', intro: 'Agora quero uma cor alegre por perto. Algo que nasce no jardim...', success: 'Que linda! O perfume me deixa tão tranquilo...' },
+                        { word: 'CHÁ',   hint: '🍵', reward: '🍵', intro: 'Pra relaxar de verdade, nada como uma bebida quentinha...', success: 'Hummm, que aconchego! Vou guardar uma xícara pra você.' },
+                        { word: 'PAZ',   hint: '🕊️', reward: '🕊️', intro: 'Só falta uma coisa muito importante. Começa com P e é o que sinto agora...', success: 'É isso! Com você por perto, meu canto ficou perfeito.' }
+                    ]
                 },
-                {
-                    word: 'FLOR',
-                    hint: '🌸',
-                    reward: '🌷',
-                    intro: 'Agora quero uma cor alegre por perto. Algo que nasce no jardim...',
-                    success: 'Que linda! O perfume me deixa tão tranquilo...'
+                bia: {
+                    character: '🦦',
+                    cornerTitle: 'Ponte da Amizade da Bia',
+                    slotAccent: { border: 'border-blue-400', bg: 'bg-blue-50' },
+                    feedbackOk: 'text-blue-600',
+                    feedbackError: 'text-rose-600',
+                    feedbackHint: 'text-amber-700',
+                    completionEmoji: '🦦🌉',
+                    completionMessage: 'Com a ponte pronta, todos os amigos podem atravessar até o jardim! Você ganhou uma figurinha da Bia no Álbum da Amizade!',
+                    introSpeech: 'Oi, amigo! Pra todo mundo poder atravessar o rio, eu preciso construir uma ponte. Bora juntar as letras?',
+                    missions: [
+                        { word: 'RAMPA',  hint: '🛤️', reward: '🪜', intro: 'Pra descer com minha cadeira, primeiro preciso de uma...',           success: 'Boa! Agora consigo ir e voltar sozinha. Que liberdade!' },
+                        { word: 'APOIO',  hint: '🤝', reward: '🤝', intro: 'Ninguém constrói nada sozinho. Eu preciso muito do seu...',          success: 'Com seu apoio, tudo fica mais fácil. Obrigada!' },
+                        { word: 'PONTE',  hint: '🌉', reward: '🌉', intro: 'Agora vamos erguer juntos a peça principal: uma linda...',           success: 'Olha que ponte firme! Cabe todo mundo nela!' },
+                        { word: 'AMIGO',  hint: '💖', reward: '💖', intro: 'Acessibilidade é coisa de quem é um bom...',                          success: 'É isso! Quando incluímos todos, todo mundo ganha um amigo.' }
+                    ]
                 },
-                {
-                    word: 'CHÁ',
-                    hint: '🍵',
-                    reward: '🍵',
-                    intro: 'Pra relaxar de verdade, nada como uma bebida quentinha...',
-                    success: 'Hummm, que aconchego! Vou guardar uma xícara pra você.'
-                },
-                {
-                    word: 'PAZ',
-                    hint: '🕊️',
-                    reward: '🕊️',
-                    intro: 'Só falta uma coisa muito importante. Começa com P e é o que sinto agora...',
-                    success: 'É isso! Com você por perto, meu canto ficou perfeito.'
+                nina: {
+                    character: '🦜',
+                    cornerTitle: 'Placas de Boas-Vindas da Nina',
+                    slotAccent: { border: 'border-pink-400', bg: 'bg-pink-50' },
+                    feedbackOk: 'text-pink-600',
+                    feedbackError: 'text-rose-600',
+                    feedbackHint: 'text-emerald-700',
+                    completionEmoji: '🦜💖',
+                    completionMessage: 'Agora a Nina sabe que esse é o lar dela também! As placas coloridas mostram que diferentes culturas tornam o jardim mais bonito. Você ganhou uma figurinha da Nina no Álbum da Amizade!',
+                    introSpeech: 'Oi! Eu vim de uma floresta bem longe daqui... Falo um pouquinho diferente, mas quero muito fazer amigos. Você me ajuda a montar as placas pra esse lugar virar meu lar?',
+                    missions: [
+                        { word: 'OLÁ',    hint: '👋', reward: '🪧', intro: 'Vamos começar com a palavrinha que abre todas as portas...',         success: 'Que palavra mágica! Já me senti em casa só de ouvir!' },
+                        { word: 'AMIGA',  hint: '💖', reward: '💌', intro: 'Pra te chamar pra brincar, quero te dizer que sou sua nova...',      success: 'Aaai, que coração quentinho! Vou guardar essa placa pra sempre.' },
+                        { word: 'CANTO',  hint: '🎵', reward: '🎶', intro: 'Lá da minha floresta eu trouxe muitas músicas. Aqui também quero ter meu...', success: 'Yes! Já vou ensinar minhas melodias pra todo mundo!' },
+                        { word: 'FESTA',  hint: '🎉', reward: '🎉', intro: 'Pra apresentar minha cultura pros amigos, vamos preparar uma...',    success: 'Vai ter dança, comida diferente e muita música! Obrigada!' }
+                    ]
                 }
-            ];
-
-            const speech = document.getElementById('leo-speech');
-            const leoCharacter = document.getElementById('leo-character');
-            const calmCorner = document.getElementById('calm-corner');
-            const missionNumberEl = document.getElementById('mission-number');
-            const missionTotalEl = document.getElementById('mission-total');
-            const missionHintEl = document.getElementById('mission-hint');
-            const wordSlotsEl = document.getElementById('word-slots');
-            const letterTilesEl = document.getElementById('letter-tiles');
-            const feedbackEl = document.getElementById('feedback');
-            const resetWordBtn = document.getElementById('reset-word');
-            const hintBtn = document.getElementById('hint-button');
-            const gameCompleteEl = document.getElementById('game-complete');
-            const playAgainBtn = document.getElementById('play-again');
-            const leoScene = document.getElementById('leo-scene');
+            };
 
             const tileColors = [
                 'bg-orange-200 text-orange-900',
@@ -425,14 +520,6 @@
                 'bg-purple-200 text-purple-900'
             ];
 
-            let currentMission = 0;
-            let currentWord = '';
-            let slotValues = [];
-            let tilesData = [];
-            let isLocked = false;
-
-            missionTotalEl.textContent = missions.length;
-
             function shuffleArray(array) {
                 const copy = [...array];
                 for (let i = copy.length - 1; i > 0; i--) {
@@ -442,189 +529,227 @@
                 return copy;
             }
 
-            function loadMission(index) {
-                const mission = missions[index];
-                currentWord = mission.word;
-                slotValues = new Array(currentWord.length).fill(null);
-                isLocked = false;
+            function setupGame(rootEl, config) {
+                const speech = rootEl.querySelector('.game-speech');
+                const characterEl = rootEl.querySelector('.game-character');
+                const cornerEl = rootEl.querySelector('.game-corner');
+                const cornerTitleEl = rootEl.querySelector('.game-corner-title');
+                const missionNumberEl = rootEl.querySelector('.game-mission-number');
+                const missionTotalEl = rootEl.querySelector('.game-mission-total');
+                const missionHintEl = rootEl.querySelector('.game-mission-hint');
+                const wordSlotsEl = rootEl.querySelector('.game-word-slots');
+                const letterTilesEl = rootEl.querySelector('.game-letter-tiles');
+                const feedbackEl = rootEl.querySelector('.game-feedback');
+                const resetBtn = rootEl.querySelector('.game-reset');
+                const hintBtn = rootEl.querySelector('.game-hint');
+                const completeEl = rootEl.querySelector('.game-complete');
+                const completeMessageEl = rootEl.querySelector('.game-complete-message');
+                const completeEmojiEl = rootEl.querySelector('.game-complete-emoji');
+                const playAgainBtn = rootEl.querySelector('.game-play-again');
+                const sceneEl = rootEl.querySelector('.game-scene');
 
-                missionNumberEl.textContent = index + 1;
-                missionHintEl.textContent = mission.hint;
-                speech.textContent = mission.intro;
-                feedbackEl.textContent = '';
-                feedbackEl.className = 'text-center mt-4 min-h-[1.75rem] font-semibold text-lg';
+                const feedbackBase = 'game-feedback text-center mt-3 min-h-[1.5rem] font-semibold';
 
-                buildTiles();
-                renderSlots();
-                renderTiles();
-            }
+                let currentMission = 0;
+                let currentWord = '';
+                let slotValues = [];
+                let tilesData = [];
+                let isLocked = false;
 
-            function renderSlots() {
-                wordSlotsEl.innerHTML = '';
-                slotValues.forEach((value, idx) => {
-                    const slot = document.createElement('div');
-                    slot.className = 'word-slot w-12 h-14 md:w-14 md:h-16 rounded-lg border-2 border-stone-300 bg-white flex items-center justify-center text-2xl md:text-3xl font-bold text-stone-700';
-                    if (value !== null) {
-                        slot.textContent = value.letter;
-                        slot.classList.add('filled', 'border-orange-400', 'bg-orange-50');
-                        slot.addEventListener('click', () => returnLetter(idx));
-                    }
-                    wordSlotsEl.appendChild(slot);
-                });
-            }
+                characterEl.textContent = config.character;
+                cornerTitleEl.textContent = config.cornerTitle;
+                completeMessageEl.textContent = config.completionMessage;
+                completeEmojiEl.textContent = config.completionEmoji;
+                missionTotalEl.textContent = config.missions.length;
 
-            function renderTiles() {
-                letterTilesEl.innerHTML = '';
-                tilesData.forEach((tile) => {
-                    const btn = document.createElement('button');
-                    btn.className = `letter-tile w-12 h-12 md:w-14 md:h-14 rounded-lg shadow-md font-bold text-2xl md:text-3xl ${tile.color}`;
-                    btn.textContent = tile.letter;
-                    btn.disabled = tile.used;
-                    btn.addEventListener('click', () => placeLetter(tile.id));
-                    letterTilesEl.appendChild(btn);
-                });
-            }
-
-            function buildTiles() {
-                const letters = currentWord.split('');
-                const shuffled = shuffleArray(letters);
-                tilesData = shuffled.map((letter, i) => ({
-                    id: i,
-                    letter: letter,
-                    used: false,
-                    color: tileColors[i % tileColors.length]
-                }));
-            }
-
-            function placeLetter(tileId) {
-                if (isLocked) return;
-                const tile = tilesData.find(t => t.id === tileId);
-                if (!tile || tile.used) return;
-
-                const nextEmpty = slotValues.findIndex(v => v === null);
-                if (nextEmpty === -1) return;
-
-                tile.used = true;
-                slotValues[nextEmpty] = { letter: tile.letter, tileId: tile.id };
-
-                renderSlots();
-                renderTiles();
-
-                if (slotValues.every(v => v !== null)) {
-                    setTimeout(checkWord, 250);
+                function renderSlots() {
+                    wordSlotsEl.innerHTML = '';
+                    slotValues.forEach((value, idx) => {
+                        const slot = document.createElement('div');
+                        slot.className = 'word-slot w-11 h-13 md:w-14 md:h-16 rounded-lg border-2 border-stone-300 bg-white flex items-center justify-center text-2xl md:text-3xl font-bold text-stone-700';
+                        if (value !== null) {
+                            slot.textContent = value.letter;
+                            slot.classList.add('filled', config.slotAccent.border, config.slotAccent.bg);
+                            slot.addEventListener('click', () => returnLetter(idx));
+                        }
+                        wordSlotsEl.appendChild(slot);
+                    });
                 }
-            }
 
-            function returnLetter(slotIdx) {
-                if (isLocked) return;
-                const slotValue = slotValues[slotIdx];
-                if (!slotValue) return;
-
-                const tile = tilesData.find(t => t.id === slotValue.tileId);
-                if (tile) tile.used = false;
-                slotValues[slotIdx] = null;
-
-                renderSlots();
-                renderTiles();
-            }
-
-            function resetWord() {
-                if (isLocked) return;
-                slotValues = new Array(currentWord.length).fill(null);
-                tilesData.forEach(t => t.used = false);
-                renderSlots();
-                renderTiles();
-                feedbackEl.textContent = '';
-                feedbackEl.className = 'text-center mt-4 min-h-[1.75rem] font-semibold text-lg';
-            }
-
-            function checkWord() {
-                const formed = slotValues.map(v => v.letter).join('');
-                if (formed === currentWord) {
-                    handleSuccess();
-                } else {
-                    handleError();
+                function renderTiles() {
+                    letterTilesEl.innerHTML = '';
+                    tilesData.forEach((tile) => {
+                        const btn = document.createElement('button');
+                        btn.className = `letter-tile w-11 h-11 md:w-14 md:h-14 rounded-lg shadow-md font-bold text-2xl md:text-3xl ${tile.color}`;
+                        btn.textContent = tile.letter;
+                        btn.disabled = tile.used;
+                        btn.addEventListener('click', () => placeLetter(tile.id));
+                        letterTilesEl.appendChild(btn);
+                    });
                 }
-            }
 
-            function handleError() {
-                isLocked = true;
-                feedbackEl.textContent = 'Quase! Vamos tentar de novo? 💪';
-                feedbackEl.className = 'text-center mt-4 min-h-[1.75rem] font-semibold text-lg text-rose-600';
-                wordSlotsEl.classList.add('shake');
-                setTimeout(() => {
-                    wordSlotsEl.classList.remove('shake');
+                function buildTiles() {
+                    const letters = currentWord.split('');
+                    const shuffled = shuffleArray(letters);
+                    tilesData = shuffled.map((letter, i) => ({
+                        id: i,
+                        letter: letter,
+                        used: false,
+                        color: tileColors[i % tileColors.length]
+                    }));
+                }
+
+                function loadMission(index) {
+                    const mission = config.missions[index];
+                    currentWord = mission.word;
+                    slotValues = new Array(currentWord.length).fill(null);
                     isLocked = false;
-                    resetWord();
-                }, 700);
-            }
 
-            function handleSuccess() {
-                isLocked = true;
-                const mission = missions[currentMission];
-                feedbackEl.textContent = '🎉 Isso! Você conseguiu!';
-                feedbackEl.className = 'text-center mt-4 min-h-[1.75rem] font-semibold text-lg text-emerald-600';
-                speech.textContent = mission.success;
-                leoCharacter.classList.add('celebrate');
-                addRewardToCorner(mission.reward);
-                launchConfetti();
+                    missionNumberEl.textContent = index + 1;
+                    missionHintEl.textContent = mission.hint;
+                    speech.textContent = mission.intro;
+                    feedbackEl.textContent = '';
+                    feedbackEl.className = feedbackBase;
 
-                setTimeout(() => {
-                    leoCharacter.classList.remove('celebrate');
-                    currentMission++;
-                    if (currentMission >= missions.length) {
-                        finishGame();
-                    } else {
-                        loadMission(currentMission);
-                    }
-                }, 1800);
-            }
-
-            function addRewardToCorner(emoji) {
-                const item = document.createElement('span');
-                item.className = 'pop-in';
-                item.textContent = emoji;
-                calmCorner.appendChild(item);
-            }
-
-            function launchConfetti() {
-                const colors = ['#fbbf24', '#f97316', '#10b981', '#3b82f6', '#ec4899'];
-                for (let i = 0; i < 24; i++) {
-                    const piece = document.createElement('div');
-                    piece.className = 'confetti';
-                    piece.style.left = Math.random() * 100 + '%';
-                    piece.style.top = '40%';
-                    piece.style.background = colors[Math.floor(Math.random() * colors.length)];
-                    piece.style.borderRadius = Math.random() > 0.5 ? '50%' : '2px';
-                    piece.style.setProperty('--dx', (Math.random() * 200 - 100) + 'px');
-                    leoScene.appendChild(piece);
-                    requestAnimationFrame(() => piece.classList.add('go'));
-                    setTimeout(() => piece.remove(), 1500);
+                    buildTiles();
+                    renderSlots();
+                    renderTiles();
                 }
+
+                function placeLetter(tileId) {
+                    if (isLocked) return;
+                    const tile = tilesData.find(t => t.id === tileId);
+                    if (!tile || tile.used) return;
+
+                    const nextEmpty = slotValues.findIndex(v => v === null);
+                    if (nextEmpty === -1) return;
+
+                    tile.used = true;
+                    slotValues[nextEmpty] = { letter: tile.letter, tileId: tile.id };
+
+                    renderSlots();
+                    renderTiles();
+
+                    if (slotValues.every(v => v !== null)) {
+                        setTimeout(checkWord, 250);
+                    }
+                }
+
+                function returnLetter(slotIdx) {
+                    if (isLocked) return;
+                    const slotValue = slotValues[slotIdx];
+                    if (!slotValue) return;
+
+                    const tile = tilesData.find(t => t.id === slotValue.tileId);
+                    if (tile) tile.used = false;
+                    slotValues[slotIdx] = null;
+
+                    renderSlots();
+                    renderTiles();
+                }
+
+                function resetWord() {
+                    if (isLocked) return;
+                    slotValues = new Array(currentWord.length).fill(null);
+                    tilesData.forEach(t => t.used = false);
+                    renderSlots();
+                    renderTiles();
+                    feedbackEl.textContent = '';
+                    feedbackEl.className = feedbackBase;
+                }
+
+                function checkWord() {
+                    const formed = slotValues.map(v => v.letter).join('');
+                    if (formed === currentWord) {
+                        handleSuccess();
+                    } else {
+                        handleError();
+                    }
+                }
+
+                function handleError() {
+                    isLocked = true;
+                    feedbackEl.textContent = 'Quase! Vamos tentar de novo? 💪';
+                    feedbackEl.className = `${feedbackBase} ${config.feedbackError}`;
+                    wordSlotsEl.classList.add('shake');
+                    setTimeout(() => {
+                        wordSlotsEl.classList.remove('shake');
+                        isLocked = false;
+                        resetWord();
+                    }, 700);
+                }
+
+                function handleSuccess() {
+                    isLocked = true;
+                    const mission = config.missions[currentMission];
+                    feedbackEl.textContent = '🎉 Isso! Você conseguiu!';
+                    feedbackEl.className = `${feedbackBase} ${config.feedbackOk}`;
+                    speech.textContent = mission.success;
+                    characterEl.classList.add('celebrate');
+                    addRewardToCorner(mission.reward);
+                    launchConfetti();
+
+                    setTimeout(() => {
+                        characterEl.classList.remove('celebrate');
+                        currentMission++;
+                        if (currentMission >= config.missions.length) {
+                            finishGame();
+                        } else {
+                            loadMission(currentMission);
+                        }
+                    }, 1800);
+                }
+
+                function addRewardToCorner(emoji) {
+                    const item = document.createElement('span');
+                    item.className = 'pop-in';
+                    item.textContent = emoji;
+                    cornerEl.appendChild(item);
+                }
+
+                function launchConfetti() {
+                    const colors = ['#fbbf24', '#f97316', '#10b981', '#3b82f6', '#ec4899'];
+                    for (let i = 0; i < 24; i++) {
+                        const piece = document.createElement('div');
+                        piece.className = 'confetti';
+                        piece.style.left = Math.random() * 100 + '%';
+                        piece.style.top = '40%';
+                        piece.style.background = colors[Math.floor(Math.random() * colors.length)];
+                        piece.style.borderRadius = Math.random() > 0.5 ? '50%' : '2px';
+                        piece.style.setProperty('--dx', (Math.random() * 200 - 100) + 'px');
+                        sceneEl.appendChild(piece);
+                        requestAnimationFrame(() => piece.classList.add('go'));
+                        setTimeout(() => piece.remove(), 1500);
+                    }
+                }
+
+                function finishGame() {
+                    completeEl.classList.remove('hidden');
+                }
+
+                function startGame() {
+                    currentMission = 0;
+                    cornerEl.innerHTML = '';
+                    completeEl.classList.add('hidden');
+                    loadMission(0);
+                }
+
+                resetBtn.addEventListener('click', resetWord);
+                hintBtn.addEventListener('click', () => {
+                    if (isLocked) return;
+                    feedbackEl.textContent = `Dica: a palavra começa com "${currentWord[0]}" e tem ${currentWord.length} letras.`;
+                    feedbackEl.className = `${feedbackBase} ${config.feedbackHint}`;
+                });
+                playAgainBtn.addEventListener('click', startGame);
+
+                startGame();
             }
 
-            function finishGame() {
-                gameCompleteEl.classList.remove('hidden');
-            }
-
-            function startGame() {
-                currentMission = 0;
-                calmCorner.innerHTML = '';
-                gameCompleteEl.classList.add('hidden');
-                loadMission(0);
-            }
-
-            resetWordBtn.addEventListener('click', resetWord);
-
-            hintBtn.addEventListener('click', () => {
-                if (isLocked) return;
-                feedbackEl.textContent = `Dica: a palavra começa com "${currentWord[0]}" e tem ${currentWord.length} letras.`;
-                feedbackEl.className = 'text-center mt-4 min-h-[1.75rem] font-semibold text-base text-sky-700';
+            document.querySelectorAll('.game-root').forEach(root => {
+                const charKey = root.dataset.character;
+                const config = gameConfigs[charKey];
+                if (config) setupGame(root, config);
             });
-
-            playAgainBtn.addEventListener('click', startGame);
-
-            startGame();
         });
     </script>
 

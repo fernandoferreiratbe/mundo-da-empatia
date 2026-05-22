@@ -46,6 +46,71 @@
             0%, 100% { transform: rotate(-1deg); }
             50% { transform: rotate(1deg); }
         }
+        .letter-tile {
+            transition: transform 0.15s ease, background-color 0.2s ease, opacity 0.2s ease;
+            user-select: none;
+        }
+        .letter-tile:not(:disabled):hover {
+            transform: translateY(-3px) scale(1.05);
+        }
+        .letter-tile:not(:disabled):active {
+            transform: translateY(0) scale(0.95);
+        }
+        .letter-tile:disabled {
+            opacity: 0.25;
+            cursor: not-allowed;
+        }
+        .word-slot {
+            transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+        }
+        .word-slot.filled {
+            cursor: pointer;
+        }
+        .shake {
+            animation: shake 0.5s;
+        }
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            20%, 60% { transform: translateX(-8px); }
+            40%, 80% { transform: translateX(8px); }
+        }
+        .celebrate {
+            animation: celebrate 0.6s ease-in-out;
+        }
+        @keyframes celebrate {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.15) rotate(-3deg); }
+            100% { transform: scale(1); }
+        }
+        .pop-in {
+            animation: pop-in 0.5s ease-out;
+        }
+        @keyframes pop-in {
+            0% { transform: scale(0) rotate(-180deg); opacity: 0; }
+            70% { transform: scale(1.3) rotate(10deg); opacity: 1; }
+            100% { transform: scale(1) rotate(0); opacity: 1; }
+        }
+        .float {
+            animation: float 3s ease-in-out infinite;
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-6px); }
+        }
+        .confetti {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            opacity: 0;
+            pointer-events: none;
+        }
+        .confetti.go {
+            animation: confetti-fall 1.4s ease-out forwards;
+        }
+        @keyframes confetti-fall {
+            0% { transform: translate(0, 0) rotate(0); opacity: 1; }
+            100% { transform: translate(var(--dx), 180px) rotate(720deg); opacity: 0; }
+        }
     </style>
 </head>
 <body class="bg-amber-50 text-stone-800">
@@ -122,6 +187,55 @@
                 </div>
             </section>
             
+            <section id="leo-game" class="my-16 scroll-mt-20">
+                <h2 class="text-3xl font-bold text-emerald-700 mb-2 text-center">🎮 Minijogo: Ajude o Leo!</h2>
+                <p class="text-center text-stone-600 mb-8 max-w-2xl mx-auto">Experimente uma missão de verdade! Ajude o Leo a montar o <strong>Canto da Calma</strong> formando as palavras corretas com as letrinhas.</p>
+
+                <div class="max-w-3xl mx-auto bg-white rounded-2xl shadow-xl border border-stone-200 overflow-hidden relative">
+                    <div id="leo-scene" class="bg-gradient-to-b from-sky-100 via-emerald-50 to-amber-50 p-6 relative">
+                        <div class="flex items-start gap-4">
+                            <div id="leo-character" class="text-7xl float">🦁</div>
+                            <div class="flex-1 bg-white rounded-2xl rounded-tl-none p-4 shadow-md border border-stone-100">
+                                <p id="leo-speech" class="text-stone-700 leading-relaxed">Oi! Que bom te ver! Quero criar um cantinho calmo pra ler meus livros. Você me ajuda a juntar as letras?</p>
+                            </div>
+                        </div>
+                        <div class="mt-5">
+                            <p class="text-xs uppercase tracking-wider text-stone-500 text-center mb-2">Canto da Calma do Leo</p>
+                            <div id="calm-corner" class="flex justify-center items-end gap-3 text-5xl min-h-[4rem] bg-white/60 rounded-xl py-3 border-2 border-dashed border-stone-300"></div>
+                        </div>
+                    </div>
+
+                    <div class="p-6 bg-amber-50 border-t border-amber-100">
+                        <div id="mission-display" class="text-center mb-5">
+                            <p class="text-stone-500 text-xs uppercase tracking-widest font-semibold">Missão <span id="mission-number">1</span> de <span id="mission-total">4</span></p>
+                            <div class="mt-2 flex items-center justify-center gap-3">
+                                <p class="text-stone-700 text-lg">Forme a palavra:</p>
+                                <span id="mission-hint" class="text-4xl">📖</span>
+                            </div>
+                        </div>
+
+                        <div id="word-slots" class="flex justify-center gap-2 mb-6"></div>
+
+                        <div id="letter-tiles" class="flex flex-wrap justify-center gap-2 mb-5"></div>
+
+                        <div class="flex justify-center gap-3">
+                            <button id="reset-word" class="bg-stone-200 text-stone-700 font-bold py-2 px-5 rounded-full hover:bg-stone-300 transition-colors">↺ Limpar</button>
+                            <button id="hint-button" class="bg-sky-200 text-sky-800 font-bold py-2 px-5 rounded-full hover:bg-sky-300 transition-colors">💡 Dica</button>
+                        </div>
+
+                        <div id="feedback" class="text-center mt-4 min-h-[1.75rem] font-semibold text-lg"></div>
+                    </div>
+
+                    <div id="game-complete" class="hidden absolute inset-0 bg-emerald-600/95 text-white flex flex-col items-center justify-center p-8 text-center">
+                        <div class="text-7xl mb-3">🎉</div>
+                        <h3 class="text-3xl font-bold mb-2">Você conseguiu!</h3>
+                        <p class="text-amber-100 mb-6 max-w-md">Graças à sua ajuda, o Leo agora tem um lugar lindo para descansar e ler. Você ganhou uma figurinha do Leo no Álbum da Amizade!</p>
+                        <div class="text-6xl mb-6">🦁💖</div>
+                        <button id="play-again" class="bg-amber-300 text-emerald-900 font-bold py-3 px-8 rounded-full hover:bg-amber-200 transition-colors text-lg">Jogar de novo</button>
+                    </div>
+                </div>
+            </section>
+
             <section id="mechanics" class="my-16 scroll-mt-20">
                 <h2 class="text-3xl font-bold text-emerald-700 mb-2 text-center">Como Funciona?</h2>
                 <p class="text-center text-stone-600 mb-8 max-w-2xl mx-auto">O jogo se baseia em um ciclo de empatia simples e poderoso. Cada missão de ajuda fortalece a amizade e melhora o jardim.</p>
@@ -242,16 +356,275 @@
             helpButton.addEventListener('click', () => {
                 const garden = document.getElementById('garden');
                 garden.classList.add('jiggle');
-                
+
                 garden.className = `w-full h-48 rounded-lg flex items-center justify-center p-4 mb-6 transition-colors duration-500 ${gardenStates[currentState].bg}`;
                 gardenContent.innerHTML = gardenStates[currentState].html;
-                
+
                 currentState = (currentState + 1) % gardenStates.length;
 
                 setTimeout(() => {
                     garden.classList.remove('jiggle');
                 }, 500);
             });
+
+            // ============================
+            // Minijogo do Leo, o Leão
+            // ============================
+            const missions = [
+                {
+                    word: 'LIVRO',
+                    hint: '📖',
+                    reward: '📚',
+                    intro: 'Pra começar, eu adoraria um bom... o que se lê todo dia?',
+                    success: 'Que delícia! Adoro a magia dos livros. Obrigado!'
+                },
+                {
+                    word: 'FLOR',
+                    hint: '🌸',
+                    reward: '🌷',
+                    intro: 'Agora quero uma cor alegre por perto. Algo que nasce no jardim...',
+                    success: 'Que linda! O perfume me deixa tão tranquilo...'
+                },
+                {
+                    word: 'CHÁ',
+                    hint: '🍵',
+                    reward: '🍵',
+                    intro: 'Pra relaxar de verdade, nada como uma bebida quentinha...',
+                    success: 'Hummm, que aconchego! Vou guardar uma xícara pra você.'
+                },
+                {
+                    word: 'PAZ',
+                    hint: '🕊️',
+                    reward: '🕊️',
+                    intro: 'Só falta uma coisa muito importante. Começa com P e é o que sinto agora...',
+                    success: 'É isso! Com você por perto, meu canto ficou perfeito.'
+                }
+            ];
+
+            const speech = document.getElementById('leo-speech');
+            const leoCharacter = document.getElementById('leo-character');
+            const calmCorner = document.getElementById('calm-corner');
+            const missionNumberEl = document.getElementById('mission-number');
+            const missionTotalEl = document.getElementById('mission-total');
+            const missionHintEl = document.getElementById('mission-hint');
+            const wordSlotsEl = document.getElementById('word-slots');
+            const letterTilesEl = document.getElementById('letter-tiles');
+            const feedbackEl = document.getElementById('feedback');
+            const resetWordBtn = document.getElementById('reset-word');
+            const hintBtn = document.getElementById('hint-button');
+            const gameCompleteEl = document.getElementById('game-complete');
+            const playAgainBtn = document.getElementById('play-again');
+            const leoScene = document.getElementById('leo-scene');
+
+            const tileColors = [
+                'bg-orange-200 text-orange-900',
+                'bg-emerald-200 text-emerald-900',
+                'bg-sky-200 text-sky-900',
+                'bg-pink-200 text-pink-900',
+                'bg-amber-200 text-amber-900',
+                'bg-purple-200 text-purple-900'
+            ];
+
+            let currentMission = 0;
+            let currentWord = '';
+            let slotValues = [];
+            let tilesData = [];
+            let isLocked = false;
+
+            missionTotalEl.textContent = missions.length;
+
+            function shuffleArray(array) {
+                const copy = [...array];
+                for (let i = copy.length - 1; i > 0; i--) {
+                    const j = Math.floor(Math.random() * (i + 1));
+                    [copy[i], copy[j]] = [copy[j], copy[i]];
+                }
+                return copy;
+            }
+
+            function loadMission(index) {
+                const mission = missions[index];
+                currentWord = mission.word;
+                slotValues = new Array(currentWord.length).fill(null);
+                isLocked = false;
+
+                missionNumberEl.textContent = index + 1;
+                missionHintEl.textContent = mission.hint;
+                speech.textContent = mission.intro;
+                feedbackEl.textContent = '';
+                feedbackEl.className = 'text-center mt-4 min-h-[1.75rem] font-semibold text-lg';
+
+                buildTiles();
+                renderSlots();
+                renderTiles();
+            }
+
+            function renderSlots() {
+                wordSlotsEl.innerHTML = '';
+                slotValues.forEach((value, idx) => {
+                    const slot = document.createElement('div');
+                    slot.className = 'word-slot w-12 h-14 md:w-14 md:h-16 rounded-lg border-2 border-stone-300 bg-white flex items-center justify-center text-2xl md:text-3xl font-bold text-stone-700';
+                    if (value !== null) {
+                        slot.textContent = value.letter;
+                        slot.classList.add('filled', 'border-orange-400', 'bg-orange-50');
+                        slot.addEventListener('click', () => returnLetter(idx));
+                    }
+                    wordSlotsEl.appendChild(slot);
+                });
+            }
+
+            function renderTiles() {
+                letterTilesEl.innerHTML = '';
+                tilesData.forEach((tile) => {
+                    const btn = document.createElement('button');
+                    btn.className = `letter-tile w-12 h-12 md:w-14 md:h-14 rounded-lg shadow-md font-bold text-2xl md:text-3xl ${tile.color}`;
+                    btn.textContent = tile.letter;
+                    btn.disabled = tile.used;
+                    btn.addEventListener('click', () => placeLetter(tile.id));
+                    letterTilesEl.appendChild(btn);
+                });
+            }
+
+            function buildTiles() {
+                const letters = currentWord.split('');
+                const shuffled = shuffleArray(letters);
+                tilesData = shuffled.map((letter, i) => ({
+                    id: i,
+                    letter: letter,
+                    used: false,
+                    color: tileColors[i % tileColors.length]
+                }));
+            }
+
+            function placeLetter(tileId) {
+                if (isLocked) return;
+                const tile = tilesData.find(t => t.id === tileId);
+                if (!tile || tile.used) return;
+
+                const nextEmpty = slotValues.findIndex(v => v === null);
+                if (nextEmpty === -1) return;
+
+                tile.used = true;
+                slotValues[nextEmpty] = { letter: tile.letter, tileId: tile.id };
+
+                renderSlots();
+                renderTiles();
+
+                if (slotValues.every(v => v !== null)) {
+                    setTimeout(checkWord, 250);
+                }
+            }
+
+            function returnLetter(slotIdx) {
+                if (isLocked) return;
+                const slotValue = slotValues[slotIdx];
+                if (!slotValue) return;
+
+                const tile = tilesData.find(t => t.id === slotValue.tileId);
+                if (tile) tile.used = false;
+                slotValues[slotIdx] = null;
+
+                renderSlots();
+                renderTiles();
+            }
+
+            function resetWord() {
+                if (isLocked) return;
+                slotValues = new Array(currentWord.length).fill(null);
+                tilesData.forEach(t => t.used = false);
+                renderSlots();
+                renderTiles();
+                feedbackEl.textContent = '';
+                feedbackEl.className = 'text-center mt-4 min-h-[1.75rem] font-semibold text-lg';
+            }
+
+            function checkWord() {
+                const formed = slotValues.map(v => v.letter).join('');
+                if (formed === currentWord) {
+                    handleSuccess();
+                } else {
+                    handleError();
+                }
+            }
+
+            function handleError() {
+                isLocked = true;
+                feedbackEl.textContent = 'Quase! Vamos tentar de novo? 💪';
+                feedbackEl.className = 'text-center mt-4 min-h-[1.75rem] font-semibold text-lg text-rose-600';
+                wordSlotsEl.classList.add('shake');
+                setTimeout(() => {
+                    wordSlotsEl.classList.remove('shake');
+                    isLocked = false;
+                    resetWord();
+                }, 700);
+            }
+
+            function handleSuccess() {
+                isLocked = true;
+                const mission = missions[currentMission];
+                feedbackEl.textContent = '🎉 Isso! Você conseguiu!';
+                feedbackEl.className = 'text-center mt-4 min-h-[1.75rem] font-semibold text-lg text-emerald-600';
+                speech.textContent = mission.success;
+                leoCharacter.classList.add('celebrate');
+                addRewardToCorner(mission.reward);
+                launchConfetti();
+
+                setTimeout(() => {
+                    leoCharacter.classList.remove('celebrate');
+                    currentMission++;
+                    if (currentMission >= missions.length) {
+                        finishGame();
+                    } else {
+                        loadMission(currentMission);
+                    }
+                }, 1800);
+            }
+
+            function addRewardToCorner(emoji) {
+                const item = document.createElement('span');
+                item.className = 'pop-in';
+                item.textContent = emoji;
+                calmCorner.appendChild(item);
+            }
+
+            function launchConfetti() {
+                const colors = ['#fbbf24', '#f97316', '#10b981', '#3b82f6', '#ec4899'];
+                for (let i = 0; i < 24; i++) {
+                    const piece = document.createElement('div');
+                    piece.className = 'confetti';
+                    piece.style.left = Math.random() * 100 + '%';
+                    piece.style.top = '40%';
+                    piece.style.background = colors[Math.floor(Math.random() * colors.length)];
+                    piece.style.borderRadius = Math.random() > 0.5 ? '50%' : '2px';
+                    piece.style.setProperty('--dx', (Math.random() * 200 - 100) + 'px');
+                    leoScene.appendChild(piece);
+                    requestAnimationFrame(() => piece.classList.add('go'));
+                    setTimeout(() => piece.remove(), 1500);
+                }
+            }
+
+            function finishGame() {
+                gameCompleteEl.classList.remove('hidden');
+            }
+
+            function startGame() {
+                currentMission = 0;
+                calmCorner.innerHTML = '';
+                gameCompleteEl.classList.add('hidden');
+                loadMission(0);
+            }
+
+            resetWordBtn.addEventListener('click', resetWord);
+
+            hintBtn.addEventListener('click', () => {
+                if (isLocked) return;
+                feedbackEl.textContent = `Dica: a palavra começa com "${currentWord[0]}" e tem ${currentWord.length} letras.`;
+                feedbackEl.className = 'text-center mt-4 min-h-[1.75rem] font-semibold text-base text-sky-700';
+            });
+
+            playAgainBtn.addEventListener('click', startGame);
+
+            startGame();
         });
     </script>
 

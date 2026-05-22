@@ -313,10 +313,46 @@
                                 <p class="mb-4">Rafa adora cozinhar receitas com ingredientes "estranhos". Ele tem medo que ninguém goste de sua comida e quer ajuda para escrever um <strong>CONVITE</strong> para um piquenique.</p>
                                 <p class="font-semibold text-emerald-700">Valor ensinado: <span class="font-normal text-stone-700">Respeito a diferentes culturas e a importância de experimentar antes de julgar.</span></p>
                             </div>
-                            <div class="border-t border-stone-200 bg-emerald-50/60 p-8 text-center">
-                                <div class="text-5xl mb-2">🚧🐸</div>
-                                <p class="font-bold text-green-700 text-lg">Minijogo em breve!</p>
-                                <p class="text-stone-600 text-sm mt-1 max-w-md mx-auto">Estamos cozinhando uma missão especial com o Rafa, com receitas e convites para fazer todo mundo querer sentar à mesa.</p>
+                            <div class="game-root border-t border-stone-200" data-character="rafa">
+                                <div class="px-6 pt-5 pb-2 bg-emerald-50/60">
+                                    <h4 class="text-lg font-bold text-green-600 text-center">🎮 Jogue a missão do Rafa</h4>
+                                    <p class="text-center text-stone-600 text-sm">Ajude o Rafa a organizar o <strong>Piquenique da Diversidade</strong> e mostrar que provar é melhor do que julgar.</p>
+                                </div>
+                                <div class="game-scene relative bg-gradient-to-b from-emerald-100 via-lime-50 to-amber-50 p-5">
+                                    <div class="flex items-start gap-3">
+                                        <div class="game-character text-6xl float">🐸</div>
+                                        <div class="flex-1 bg-white rounded-2xl rounded-tl-none p-3 shadow-sm border border-stone-100">
+                                            <p class="game-speech text-stone-700 text-sm leading-relaxed"></p>
+                                        </div>
+                                    </div>
+                                    <div class="mt-4">
+                                        <p class="game-corner-title text-xs uppercase tracking-wider text-stone-500 text-center mb-2"></p>
+                                        <div class="game-corner flex justify-center items-end gap-3 text-4xl min-h-[3.5rem] bg-white/60 rounded-xl py-2 border-2 border-dashed border-stone-300"></div>
+                                    </div>
+                                    <div class="game-complete hidden absolute inset-0 bg-green-700/95 text-white flex flex-col items-center justify-center p-6 text-center">
+                                        <div class="text-6xl mb-2">🎉</div>
+                                        <h3 class="text-2xl font-bold mb-2">Você conseguiu!</h3>
+                                        <p class="game-complete-message text-emerald-100 mb-4 max-w-md text-sm"></p>
+                                        <div class="game-complete-emoji text-5xl mb-4"></div>
+                                        <button class="game-play-again bg-amber-300 text-green-900 font-bold py-2 px-6 rounded-full hover:bg-amber-200">Jogar de novo</button>
+                                    </div>
+                                </div>
+                                <div class="p-5 bg-emerald-50">
+                                    <div class="text-center mb-4">
+                                        <p class="text-stone-500 text-xs uppercase tracking-widest font-semibold">Missão <span class="game-mission-number">1</span> de <span class="game-mission-total">4</span></p>
+                                        <div class="mt-1 flex items-center justify-center gap-3">
+                                            <p class="text-stone-700">Forme a palavra:</p>
+                                            <span class="game-mission-hint text-3xl"></span>
+                                        </div>
+                                    </div>
+                                    <div class="game-word-slots flex justify-center gap-2 mb-5"></div>
+                                    <div class="game-letter-tiles flex flex-wrap justify-center gap-2 mb-4"></div>
+                                    <div class="flex justify-center gap-3">
+                                        <button class="game-reset bg-stone-200 text-stone-700 font-bold py-2 px-4 rounded-full hover:bg-stone-300 text-sm">↺ Limpar</button>
+                                        <button class="game-hint bg-amber-200 text-amber-800 font-bold py-2 px-4 rounded-full hover:bg-amber-300 text-sm">💡 Dica</button>
+                                    </div>
+                                    <div class="game-feedback text-center mt-3 min-h-[1.5rem] font-semibold"></div>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -371,8 +407,8 @@
                              <div class="grid grid-cols-3 gap-3">
                                  <div class="aspect-square bg-white rounded flex items-center justify-center text-5xl shadow-inner">🦁</div>
                                  <div class="aspect-square bg-white rounded flex items-center justify-center text-5xl shadow-inner">🦦</div>
-                                 <div class="aspect-square bg-stone-200 rounded flex items-center justify-center text-4xl text-stone-400 shadow-inner">?</div>
-                                 <div class="aspect-square bg-stone-200 rounded flex items-center justify-center text-4xl text-stone-400 shadow-inner">?</div>
+                                 <div class="aspect-square bg-white rounded flex items-center justify-center text-5xl shadow-inner">🦜</div>
+                                 <div class="aspect-square bg-white rounded flex items-center justify-center text-5xl shadow-inner">🐸</div>
                                  <div class="aspect-square bg-stone-200 rounded flex items-center justify-center text-4xl text-stone-400 shadow-inner">?</div>
                                  <div class="aspect-square bg-stone-200 rounded flex items-center justify-center text-4xl text-stone-400 shadow-inner">?</div>
                              </div>
@@ -507,6 +543,23 @@
                         { word: 'AMIGA',  hint: '💖', reward: '💌', intro: 'Pra te chamar pra brincar, quero te dizer que sou sua nova...',      success: 'Aaai, que coração quentinho! Vou guardar essa placa pra sempre.' },
                         { word: 'CANTO',  hint: '🎵', reward: '🎶', intro: 'Lá da minha floresta eu trouxe muitas músicas. Aqui também quero ter meu...', success: 'Yes! Já vou ensinar minhas melodias pra todo mundo!' },
                         { word: 'FESTA',  hint: '🎉', reward: '🎉', intro: 'Pra apresentar minha cultura pros amigos, vamos preparar uma...',    success: 'Vai ter dança, comida diferente e muita música! Obrigada!' }
+                    ]
+                },
+                rafa: {
+                    character: '🐸',
+                    cornerTitle: 'Piquenique da Diversidade do Rafa',
+                    slotAccent: { border: 'border-green-500', bg: 'bg-green-50' },
+                    feedbackOk: 'text-green-700',
+                    feedbackError: 'text-rose-600',
+                    feedbackHint: 'text-amber-700',
+                    completionEmoji: '🐸🍽️',
+                    completionMessage: 'Todos vieram, provaram e amaram! O Rafa descobriu que a comida dele é especial e os amigos aprenderam que diferente também é gostoso. Você ganhou uma figurinha do Rafa no Álbum da Amizade!',
+                    introSpeech: 'Oi! Eu adoro cozinhar com ingredientes diferentes da minha floresta... mas tô com medo de ninguém gostar. Me ajuda a organizar um piquenique especial?',
+                    missions: [
+                        { word: 'MESA',     hint: '🍽️', reward: '🧺', intro: 'Pra começar, vou estender a toalha e arrumar a...',                            success: 'Que lugarzinho aconchegante! Já dá vontade de sentar!' },
+                        { word: 'CONVITE',  hint: '💌', reward: '💌', intro: 'Agora, pra chamar todo mundo pro piquenique, eu preciso escrever um...',        success: 'Pronto! Os convites já estão a caminho da floresta inteira!' },
+                        { word: 'PRATO',    hint: '🍲', reward: '🍲', intro: 'Hora de capricha! Tô preparando minha receita especial num lindo...',           success: 'Olha que beleza! O cheirinho já tá chamando todo mundo!' },
+                        { word: 'SABOR',    hint: '😋', reward: '😋', intro: 'Antes de julgar, vamos provar. Cada cultura tem o seu próprio...',              success: 'É isso! Quem prova descobre que diferente também é delicioso!' }
                     ]
                 }
             };
